@@ -26,6 +26,7 @@ Canonical workflow, lifecycle gates, stack selection, and artifact contracts: `w
 | Senior Software Engineer | `agents/engineer.md` |
 | Senior Test Engineer | `agents/test-engineer.md` |
 | Senior Code Reviewer | `agents/reviewer.md` |
+| Senior Security Engineer | `agents/security.md` |
 | Senior QA Automation Engineer | `agents/qa-automation.md` |
 | Senior Manual QA Engineer | `agents/qa-manual.md` |
 
@@ -37,6 +38,6 @@ Use the same canonical files for every runner and stack. Tool-specific loading n
 Never echo file contents (code, plans, reports) into chat; write files and report only the path. Read only the role file, active stack file, workflow, and inputs you need. Hand off in the short form `[Role] finished. Report saved to [path]. Handing off to [Next Role].`
 
 ## Output folders and numbered reports
-`work/` contains the actual user project, including source, tests, and scaffolding. `description/` contains all task plans and agent reports as numbered files, created on demand in stage order: `01_requirements.md`, `02_project_plan.md`, `03_architecture_plan.md`, `04_environment.md`, `05_engineer_report.md`, `06_test_report.md`, `07_review_report.md`, `08_qa_automation_report.md`, `09_manual_qa_report.md`. Both folders stay empty before a user project starts. Team-framework maintenance does not generate project reports. Never restore deleted sample or framework-build results. On `finish work`, cleanup empties both folders.
+`work/` contains the actual user project, including source, tests, and scaffolding. `description/` contains all task plans and agent reports as numbered files, created on demand in stage order: `01_requirements.md`, `02_project_plan.md`, `03_architecture_plan.md`, `04_environment.md`, `05_engineer_report.md`, `06_test_report.md`, `07_review_report.md`, `08_security_report.md`, `09_qa_automation_report.md`, `10_manual_qa_report.md`. Both folders stay empty before a user project starts. Team-framework maintenance does not generate project reports. Never restore deleted sample or framework-build results. On `finish work`, cleanup empties both folders.
 
 Before `start work`, discuss requirements in chat. After it, create the needed files on demand. Missing future-stage reports are normal; never fabricate completion evidence.

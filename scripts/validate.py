@@ -4,23 +4,24 @@ import re
 import sys
 
 ROLES = ('orchestrator', 'architect', 'devops', 'engineer', 'test-engineer',
-         'reviewer', 'qa-automation', 'qa-manual')
+         'reviewer', 'security', 'qa-automation', 'qa-manual')
 STACKS = ('php', 'python', 'go', 'js-ts')
 HEADINGS = ('Role Overview', 'Before Any Work', 'Core Skills', 'When This Role Activates',
             'Inputs', 'Outputs', 'Success Criteria', 'Loop-Back Handling',
             'Quality Checklist', 'References')
 STACK_HEADINGS = ('Environment', 'Testing', 'Frameworks, Linting, and Supporting Tools',
-                  'Commands', 'Quality Checklist')
+                  'Security', 'Commands', 'Quality Checklist')
 STACK_RULE = 'stacks/<Active stack>.md'
 COMMANDS = ('start work', 'finish work')
 OLD_COMMANDS = re.compile(r'\bwork start\b|\bwork done\b')
 REPORTS = ('01_requirements.md', '02_project_plan.md', '03_architecture_plan.md',
            '04_environment.md', '05_engineer_report.md', '06_test_report.md',
-           '07_review_report.md', '08_qa_automation_report.md', '09_manual_qa_report.md')
+           '07_review_report.md', '08_security_report.md', '09_qa_automation_report.md', '10_manual_qa_report.md')
 ROLE_REPORT = {'orchestrator': '02_project_plan.md', 'architect': '03_architecture_plan.md',
                'devops': '04_environment.md', 'engineer': '05_engineer_report.md',
                'test-engineer': '06_test_report.md', 'reviewer': '07_review_report.md',
-               'qa-automation': '08_qa_automation_report.md', 'qa-manual': '09_manual_qa_report.md'}
+               'security': '08_security_report.md',
+               'qa-automation': '09_qa_automation_report.md', 'qa-manual': '10_manual_qa_report.md'}
 MAX_ROLE_LINES = 100
 STACK_TOOL_WORDS = r'PHPUnit|pytest|go mod|Vitest|Jest|composer install|npm ci|Testify'
 
@@ -35,7 +36,7 @@ def check_roles(root, errors):
             if entry.is_dir():
                 errors.append(f'agents/{entry.name}: legacy role directory; use flat agents/<role>.md')
             elif entry.name not in expected:
-                errors.append(f'agents/{entry.name}: unexpected file; agents/ holds exactly 8 role files')
+                errors.append(f'agents/{entry.name}: unexpected file; agents/ holds exactly 9 role files')
     for role in ROLES:
         path = agents / f'{role}.md'
         label = f'agents/{role}.md'
@@ -179,5 +180,5 @@ if __name__ == '__main__':
     if errors:
         print('\n'.join(errors))
         sys.exit(1)
-    print('PASS: 8 flat role files; Active stack and 4 stack files; start work / finish work; '
-          'numbered reports 01-09; references and project/report folder layout')
+    print('PASS: 9 flat role files; Active stack and 4 stack files; start work / finish work; '
+          'numbered reports 01-10; references and project/report folder layout')
