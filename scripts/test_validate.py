@@ -41,9 +41,10 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(validate(ROOT), [])
 
     # --- role structure -------------------------------------------------
-    def test_exactly_eight_flat_role_files(self):
+    def test_exactly_nine_flat_role_files(self):
         files = sorted(p.name for p in (self.root / 'agents').iterdir())
-        self.assertEqual(len(files), 8)
+        self.assertEqual(len(files), 9)
+        self.assertIn('security.md', files)
         self.assertTrue(all(f.endswith('.md') for f in files))
 
     def test_missing_role(self):
@@ -102,7 +103,10 @@ class ValidatorTests(unittest.TestCase):
                 path.write_text(original)
 
     def test_active_stack_must_exist(self):
-        self.edit('workflow.md', 'Active stack: php', 'Active stack: cobol')
+        path = self.root / 'workflow.md'
+        lines = path.read_text().split('\n')
+        lines[0] = 'Active stack: cobol'
+        path.write_text('\n'.join(lines))
         self.assertError('Active stack "cobol" has no file stacks/cobol.md')
 
     def test_active_stack_line_must_be_first(self):
@@ -122,6 +126,29 @@ class ValidatorTests(unittest.TestCase):
     def test_missing_stack_file(self):
         (self.root / 'stacks/go.md').unlink()
         self.assertError('stacks/go.md: missing')
+
+    def test_missing_security_role(self):
+        (self.root / 'agents/security.md').unlink()
+        self.assertError('agents/security.md: missing')
+
+    def test_security_role_must_own_report(self):
+        path = self.root / 'agents/security.md'
+        path.write_text(path.read_text().replace('08_security_report.md', '08_other.md'))
+        self.assertError('missing own report 08_security_report.md')
+
+    def test_stack_requires_security_section(self):
+        for name in ('php', 'python', 'go', 'js-ts'):
+            with self.subTest(stack=name):
+                path = self.root / f'stacks/{name}.md'
+                original = path.read_text()
+                path.write_text(original.replace('## Security\n', '## Other\n'))
+                self.assertError(f'stacks/{name}.md: missing Security')
+                path.write_text(original)
+
+    def test_workflow_requires_security_report(self):
+        path = self.root / 'workflow.md'
+        path.write_text(path.read_text().replace('08_security_report.md', 'security.md'))
+        self.assertError('missing contract 08_security_report.md')
 
     def test_stack_missing_section(self):
         self.edit('stacks/python.md', '## Testing\n', '## Other\n')
@@ -179,8 +206,8 @@ class ValidatorTests(unittest.TestCase):
 
     def test_readme_lists_all_reports(self):
         path = self.root / 'README.md'
-        path.write_text(path.read_text().replace('09_manual_qa_report.md', 'x.md'))
-        self.assertError('README.md: missing report 09_manual_qa_report.md')
+        path.write_text(path.read_text().replace('10_manual_qa_report.md', 'x.md'))
+        self.assertError('README.md: missing report 10_manual_qa_report.md')
 
     # --- portability and output folders --------------------------------
     def test_nonportable_reference(self):

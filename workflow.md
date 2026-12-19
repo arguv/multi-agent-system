@@ -1,4 +1,4 @@
-Active stack: php
+Active stack: go
 
 # Shared Workflow and Artifact Contract
 
@@ -29,7 +29,7 @@ Every member reads its own `agents/<role>.md` file and, before starting work, `s
 - Memory lives in files, not chat history. Agents pass information by reading and writing the numbered reports.
 
 ## Stack selection
-Line 1 of this file, `Active stack: <name>`, is the single source of truth. `<name>` must be the filename (without `.md`) of an existing file in `stacks/`. The Orchestrator announces the stack and versions in `description/01_requirements.md` and each handoff. Role files contain no stack-specific commands or tools. Supported stacks: `php`, `python`, `go`, `js-ts`. A new stack needs a new `stacks/<name>.md` with the same sections as the existing files (Environment, Testing, Frameworks, Linting, and Supporting Tools, Commands, Quality Checklist) and validated commands before implementation. Multiple stacks require reading every relevant stack file. Never modify role files just to switch stacks.
+Line 1 of this file, `Active stack: <name>`, is the single source of truth. `<name>` must be the filename (without `.md`) of an existing file in `stacks/`. The Orchestrator announces the stack and versions in `description/01_requirements.md` and each handoff. Role files contain no stack-specific commands or tools. Supported stacks: `php`, `python`, `go`, `js-ts`. A new stack needs a new `stacks/<name>.md` with the same sections as the existing files (Environment, Testing, Frameworks, Linting, and Supporting Tools, Security, Commands, Quality Checklist) and validated commands before implementation. Multiple stacks require reading every relevant stack file. Never modify role files just to switch stacks.
 
 ## Project-local environment
 The project is self-contained in `work/`. DevOps provisions the environment there according to the active stack file, and every stage runs commands through it. Nothing is installed on the host: no `sudo`, `apt`, or global package installs, and the Orchestrator never asks the user to install system packages. If the mechanism is unavailable (for example the Docker daemon is unreachable for PHP), DevOps records the exact blocker and the Orchestrator reports it to the user instead of falling back to the host. Record the mechanism and exact commands in `description/04_environment.md`.
@@ -42,17 +42,18 @@ The project is self-contained in `work/`. DevOps provisions the environment ther
 | Environment | DevOps | 04 | Project-local environment and scaffolding in `work/`; setup and smoke-check run through it; no host installs; no commit or push |
 | Implementation and code tests | Engineer + Test Engineer | 05, 06 | Synchronized production code and meaningful core, boundary, and regression tests in `work/`; passing results |
 | Review | Reviewer | 07 | approve verdict for identified code and tests; no unresolved blocking findings |
-| Automated QA | QA Automation | 08 | Applicable integration/E2E suites pass; reproducible commands and results |
-| Manual QA | Manual QA | 09 | Required scenarios pass and sign-off recorded; otherwise explicit reasoned not-required decision |
-| Delivery | All members | 01-09 | Project in `work/`, numbered reports and member summaries in `description/` |
+| Security | Security Engineer | 08 | Threat model recorded; stack dependency, static, and secret scans run through the project-local environment; PASS verdict with no unresolved blocking findings |
+| Automated QA | QA Automation | 09 | Applicable integration/E2E suites pass; reproducible commands and results |
+| Manual QA | Manual QA | 10 | Required scenarios pass and sign-off recorded; otherwise explicit reasoned not-required decision |
+| Delivery | All members | 01-10 | Project in `work/`, numbered reports and member summaries in `description/` |
 | Closure | Orchestrator | chat only | User `finish work` after delivery; both folders emptied and verified; closure summary given in chat |
 
-DevOps follows architecture and precedes engineering. Code and code-level tests proceed together. Review sees both. Automated QA follows approval, manual QA follows automation. A not-required manual QA decision is explicit and still recorded in report 09.
+DevOps follows architecture and precedes engineering. Code and code-level tests proceed together. Review sees both. Security follows review approval and checks the same change set; automated QA follows a security PASS, manual QA follows automation. The security stage is required for every project; checks that do not apply are recorded with a reason, never skipped silently. A not-required manual QA decision is explicit and still recorded in report 10.
 
 ## Loop-back ownership
-Design defects return to Architect; environment failures to DevOps; production defects to Engineer; code-test defects to Test Engineer; acceptance suite defects to QA Automation. Findings go through the Orchestrator, with stable ID, severity, reproduction, expected/actual behavior, location, owner, and status.
+Design defects return to Architect; environment failures to DevOps; production defects to Engineer; code-test defects to Test Engineer; security findings to the owner of the affected artifact (design, environment, code, or test), with a regression test for each confirmed code finding; acceptance suite defects to QA Automation. Findings go through the Orchestrator, with stable ID, severity, reproduction, expected/actual behavior, location, owner, and status.
 
-Changes invalidate dependent evidence. Code or test fixes require code tests and fresh review before affected QA reruns. Design/environment changes reopen all impacted stages. Preserve failed results with superseded labels. Identify reviewed changes by revision, diff, or digest manifest; never apply approval to different content. No unresolved gate failure permits advancement.
+Changes invalidate dependent evidence. Code or test fixes require code tests, fresh review, and a fresh security pass before affected QA reruns. Design/environment changes reopen all impacted stages. Preserve failed results with superseded labels. Identify reviewed changes by revision, diff, or digest manifest; never apply approval to different content. No unresolved gate failure permits advancement.
 
 ## Shared artifacts
 | Path | Owner | Contents |
@@ -66,8 +67,9 @@ Changes invalidate dependent evidence. Code or test fixes require code tests and
 | `description/05_engineer_report.md` | Engineer | Behavior changes, requirement mapping, change set (paths, baseline, diff or digest), deviations, limitations |
 | `description/06_test_report.md` | Test Engineer | Requirement-to-test map, core/boundary cases, exact commands, environment, counts, outcomes, regression evidence |
 | `description/07_review_report.md` | Reviewer | Change identity, approve/request-changes verdict, findings and closure evidence |
-| `description/08_qa_automation_report.md` | QA Automation | Integration/E2E scope, commands, results, sanitized evidence |
-| `description/09_manual_qa_report.md` | Manual QA | Manual scope, scenarios, environment, observations, defects, retests, sign-off or not-required decision |
+| `description/08_security_report.md` | Security Engineer | Threat model, checks and tool versions, exact commands, triaged scan results, findings with severity and class, PASS/FAIL verdict and closure evidence |
+| `description/09_qa_automation_report.md` | QA Automation | Integration/E2E scope, commands, results, sanitized evidence |
+| `description/10_manual_qa_report.md` | Manual QA | Manual scope, scenarios, environment, observations, defects, retests, sign-off or not-required decision |
 | `description/evidence/` | Any role | Optional generated coverage, result, and log files; created only when needed |
 | Closure summary (chat only) | Orchestrator | Actual user acceptance, final verification, what was deleted, leftovers. Not written to `description/`, which is emptied on `finish work`. |
 

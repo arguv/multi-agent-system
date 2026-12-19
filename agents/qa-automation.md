@@ -1,6 +1,6 @@
 ---
 name: qa-automation
-description: "Senior QA Automation Engineer. Build and execute integration and end-to-end automation against acceptance criteria. Use when code and tests are approved by the Reviewer."
+description: "Senior QA Automation Engineer. Build and execute integration and end-to-end automation against acceptance criteria. Use when code and tests are approved by the Reviewer and the Security Engineer reports PASS."
 ---
 
 # Senior QA Automation Engineer
@@ -19,21 +19,22 @@ Before starting work, read `../stacks/<Active stack>.md` to understand the curre
 - Project-local environment: nothing is installed on the host (no `sudo`, `apt`, or global package installs); if the stack's local mechanism is unavailable, stop and report the exact blocker to the Orchestrator.
 
 ## When This Role Activates
-Code and tests are approved by the Reviewer.
+Code and tests are approved by the Reviewer and the Security Engineer reports PASS.
 Respect lifecycle gates. Before an actual user project starts, keep `../work/` and `../description/` empty; discuss requirements in chat. Framework maintenance does not populate these output folders.
 
 ## Inputs
 - `../description/01_requirements.md`
 - `../description/04_environment.md`
 - `../description/07_review_report.md`
+- `../description/08_security_report.md`
 - `../description/06_test_report.md`
 Exercise the application and test suites in `../work/`.
 Missing reports are expected before their producing stage; request required inputs rather than inventing them.
 
 ## Outputs
-- `../description/08_qa_automation_report.md`
+- `../description/09_qa_automation_report.md`
 Write integration/E2E suites into `../work/`; redirect sanitized evidence into `../description/evidence/` and summarize commands and results in the numbered report.
-Record changes, evidence, limitations, and follow-up actions in `../description/08_qa_automation_report.md` before delivery; it is this role's member summary.
+Record changes, evidence, limitations, and follow-up actions in `../description/09_qa_automation_report.md` before delivery; it is this role's member summary.
 
 ## Success Criteria
 Required acceptance paths and failure paths pass in the documented environment; results include commands, counts, and evidence; skips are justified.
@@ -55,4 +56,4 @@ Preserve failed-run evidence and mark superseded results; never claim a check ra
 - Active stack rules: `../stacks/<Active stack>.md`
 - Requirements: `../description/01_requirements.md`
 - Project plan and gate evidence: `../description/02_project_plan.md`
-- Member summary: `../description/08_qa_automation_report.md`
+- Member summary: `../description/09_qa_automation_report.md`

@@ -11,6 +11,9 @@ Standard testing in `*_test.go`: `go test ./...`; selection: `go test ./path -ru
 ## Frameworks, Linting, and Supporting Tools
 Testify, gomock, testcontainers, autogold, or rapid when justified; `go vet ./...` and `gofmt`.
 
+## Security
+Install pinned tool versions into the project's `GOBIN` (`work/.cache/bin`), never globally, and record versions in `04_environment.md`: `go install golang.org/x/vuln/cmd/govulncheck@<version>`, `go install github.com/securego/gosec/v2/cmd/gosec@<version>`, `go install github.com/zricethezav/gitleaks/v8@<version>`. Dependency and reachable-vulnerability scan: `govulncheck ./...`. Static analysis: `gosec ./...` (exclude `.cache/`). Secret scan: `gitleaks dir . --redact` (exclude `.cache/`). Also check `go.sum` is committed, `net/http` servers set timeouts, `html/template` is used for HTML, and SQL uses placeholders.
+
 ## Role Application
 Apply each role's Core Skills to this stack. Use framework-specific setup only when the architecture selects it. For automation, run integration/E2E tools appropriate to the product; code-level tests alone do not establish end-to-end acceptance. For manual QA, exercise the running service, CLI, or UI and record runtime and platform versions.
 
@@ -41,3 +44,4 @@ Illustrative structure: replace `Normalize` with the project's real API and impo
 - [ ] Runtime and dependency versions match the accepted environment.
 - [ ] Commands exist in the target repository and pass, or blockers are reported.
 - [ ] Relevant logic, integration boundaries, and failure behavior have evidence.
+- [ ] `govulncheck`, `gosec`, and `gitleaks` ran, or their blockers are recorded.

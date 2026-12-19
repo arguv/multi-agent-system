@@ -11,6 +11,9 @@ PHPUnit: `vendor/bin/phpunit`; one file: `vendor/bin/phpunit tests/ExampleTest.p
 ## Frameworks, Linting, and Supporting Tools
 Mockery, Codeception, or Pest when already selected; PHPStan and PHP_CodeSniffer when configured.
 
+## Security
+Run through `./dev`. Dependency scan: `./dev composer audit`. Static analysis: PHPStan at a strict level, plus Psalm `--taint-analysis` when Psalm is configured. Secret scan: the `zricethezav/gitleaks` Docker image run against `work/` with `--redact`. Record versions in `04_environment.md`. Also check prepared statements, output escaping, `unserialize` on untrusted data, and `display_errors` off outside development.
+
 ## Role Application
 Apply each role's Core Skills to this stack. Use framework-specific setup only when the architecture selects it. For automation, run integration/E2E tools appropriate to the product; code-level tests alone do not establish end-to-end acceptance. For manual QA, exercise the running service, CLI, or UI and record runtime and platform versions.
 
@@ -24,3 +27,4 @@ Apply each role's Core Skills to this stack. Use framework-specific setup only w
 - [ ] Commands exist in the target repository and pass, or blockers are reported.
 - [ ] Relevant logic, integration boundaries, and failure behavior have evidence.
 - [ ] `Dockerfile`, `compose.yaml`, and the `dev` wrapper are present in `work/`; `.env.example` has no secrets.
+- [ ] `composer audit`, static analysis, and secret scan ran, or their blockers are recorded.
