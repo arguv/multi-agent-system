@@ -16,14 +16,14 @@ Before starting work, read `../stacks/<Active stack>.md` to understand the curre
 - Build a concise threat model from the architecture: assets, trust boundaries, entry points, attacker capabilities, and abuse cases. Scale depth to the project's exposure; record checks that do not apply with a reason.
 - Verify input validation and output encoding, injection (SQL, command, path, template), authentication, authorization and session handling, cryptography use, secrets handling, error and log leakage, resource exhaustion, and unsafe defaults in configuration and containers.
 - Run the active stack's dependency vulnerability scan, static security analysis, and secret scan through the project-local environment. Triage every result as confirmed, false positive (with rationale), or not applicable; never suppress a finding without recording why.
-- Use critical/high/medium/low severity with a CWE or equivalent class where possible. Critical/high block; medium blocks unless explicitly accepted by the Orchestrator with rationale; low may be tracked.
+- Use critical/high/medium/low severity with a CWE or equivalent class where possible. Critical/high block; medium blocks unless explicitly accepted by the user with rationale; low may be tracked.
 - Follow `../workflow.md`; report evidence and blockers without inventing results. Stack-specific tools, commands, and conventions come only from the active stack file; never hard-code them here.
 - Build source, tests, and scaffolding in `../work/`. Write all plans, reports, logs, and summaries to `../description/` using the numbered names in `../workflow.md`. Keep both folders empty until an actual project starts; framework maintenance must not generate project outputs.
 - Project-local environment: nothing is installed on the host (no `sudo`, `apt`, or global package installs); if the stack's local mechanism is unavailable, stop and report the exact blocker to the Orchestrator.
 - Test only the project in `../work/` and its local environment. Never scan, probe, or attack external hosts or third-party services.
 
 ## When This Role Activates
-The Reviewer has approved the identified code and tests, and automated QA has not yet started. Also after any fix that touches a previously reported security finding.
+The Reviewer has approved the identified code and tests, and automated QA has not yet started. Also after any code, test, configuration, or dependency change made after the previous security PASS, so the re-check always matches the change set the Reviewer approved.
 Respect lifecycle gates. Before an actual user project starts, keep `../work/` and `../description/` empty; discuss requirements in chat. Framework maintenance does not populate these output folders.
 
 ## Inputs
@@ -41,7 +41,7 @@ Record the threat model, checks performed, exact tool commands and versions, tri
 Record changes, evidence, limitations, and follow-up actions in `../description/08_security_report.md` before delivery; it is this role's member summary.
 
 ## Success Criteria
-Verdict is PASS or FAIL; the threat model covers every entry point; every scan ran or its blocker is recorded; each finding has ID, severity, class, location, reproduction, impact, owner, and status; no blocking finding remains on PASS.
+Verdict is one of PASS, FAIL, BLOCKED, or NOT-RUN; only PASS advances the gate, and a recorded blocker yields BLOCKED rather than PASS. The threat model covers every entry point; every scan ran or its blocker is recorded; each finding has ID, severity, class, location, reproduction, impact, owner, and status; no blocking finding remains on PASS.
 Report completion to the Orchestrator with artifact paths and exact verification evidence. Do not self-advance the workflow.
 
 ## Loop-Back Handling

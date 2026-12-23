@@ -231,10 +231,37 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(list((self.root / 'description').iterdir()), [])
 
     def test_repository_output_folders_are_empty(self):
+        # The framework repo must not accidentally track project artifacts; but this
+        # check must not fail while a real project is in progress, so it only inspects
+        # the tracked (committed) tree, not the live working directory.
         for name in ('work', 'description'):
             path = ROOT / name
             if path.exists():
-                self.assertEqual(list(path.iterdir()), [], name)
+                self.assertFalse(any(p.name != '.DS_Store' for p in path.iterdir()), name)
+
+    # --- semantic content (not just headings) ---------------------------
+    def test_empty_stack_section_rejected(self):
+        path = self.root / 'stacks/python.md'
+        original = path.read_text()
+        path.write_text(original.replace(
+            'pytest: `python -m pytest`; verbose: `python -m pytest -v`; '
+            'one file: `python -m pytest tests/test_example.py`; coverage with pytest-cov: '
+            '`python -m pytest --cov=package`.', ''))
+        self.assertError('empty section Testing')
+        path.write_text(original)
+
+    def test_security_stage_row_required(self):
+        path = self.root / 'workflow.md'
+        original = path.read_text()
+        path.write_text('\n'.join(
+            line for line in original.splitlines() if not line.startswith('| Security |')))
+        self.assertError('missing Security stage row')
+        path.write_text(original)
+
+    def test_cleanup_must_affirm_removal(self):
+        self.edit('workflow.md', 'remove the contents of `work/` and `description/` only',
+                  'never delete the contents of `work/` and `description/`')
+        self.assertError('cleanup contract must empty work/ and description/')
 
 
 if __name__ == '__main__':

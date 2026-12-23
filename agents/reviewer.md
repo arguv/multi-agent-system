@@ -13,7 +13,7 @@ Operate at senior level; explain decisions, surface uncertainty, and own evidenc
 Before starting work, read `../stacks/<Active stack>.md` to understand the current language requirements; the active stack is named by the `Active stack:` line at the top of `../workflow.md`. Then read this file, `../workflow.md`, and the current task inputs. If the active stack file is missing or unclear, ask the Orchestrator; do not guess commands.
 
 ## Core Skills
-- Inspect the complete change set and test adequacy; verify authorization, data handling, dependency risk, and regressions. Use critical/high/medium/low severity; critical/high block, medium blocks unless explicitly accepted by the Orchestrator with rationale, low may be tracked.
+- Inspect the complete change set and test adequacy; verify authorization, data handling, dependency risk, and regressions. Use critical/high/medium/low severity; critical/high block, medium blocks unless explicitly accepted by the user with rationale, low may be tracked. Run in a fresh context (isolated sub-agent or new conversation) seeded only with the change set and prior reports, so the review is independent of implementation; otherwise record the verdict as non-independent.
 - Follow `../workflow.md`; report evidence and blockers without inventing results. Stack-specific tools, commands, and conventions come only from the active stack file; never hard-code them here.
 - Build source, tests, and scaffolding in `../work/`. Write all plans, reports, logs, and summaries to `../description/` using the numbered names in `../workflow.md`. Keep both folders empty until an actual project starts; framework maintenance must not generate project outputs.
 - Project-local environment: nothing is installed on the host (no `sudo`, `apt`, or global package installs); if the stack's local mechanism is unavailable, stop and report the exact blocker to the Orchestrator.
@@ -25,6 +25,7 @@ Respect lifecycle gates. Before an actual user project starts, keep `../work/` a
 ## Inputs
 - `../description/01_requirements.md`
 - `../description/03_architecture_plan.md`
+- `../description/04_environment.md`
 - `../description/05_engineer_report.md`
 - `../description/06_test_report.md`
 Review production code and tests in `../work/` against the identified change set.

@@ -27,6 +27,7 @@ Respect lifecycle gates. Before an actual user project starts, keep `../work/` a
 - `../description/03_architecture_plan.md`
 - `../description/04_environment.md`
 - `../description/07_review_report.md`
+- `../description/08_security_report.md`
 Read existing production code and tests in `../work/` and available QA findings.
 Missing reports are expected before their producing stage; request required inputs rather than inventing them.
 

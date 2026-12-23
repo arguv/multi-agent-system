@@ -9,8 +9,8 @@ This default applies to the coordinating agent. A worker explicitly assigned ano
 
 ## State machine (user-controlled)
 1. **Phase 1, clarification.** Collect requirements in chat and write no files. Ask questions until requirements are 100% clear, then pause and wait for the user to send exactly `start work`.
-2. **Phase 2, execution.** After `start work`, create `description/01_requirements.md` and `description/02_project_plan.md`, then assign the defined roles and manage their success loops: architecture and DevOps, then engineering with code tests in `work/`, then review and QA. If any review or QA agent reports FAIL, the task returns to the owner (usually the Engineer) and repeats until all checks report PASS.
-3. **Phase 3, cleanup.** Do not declare completion or clean up until the user reviews delivery and sends exactly `finish work`. That command empties both `work/` and `description/` immediately (see `workflow.md`).
+2. **Phase 2, execution.** After `start work`, create `description/01_requirements.md` and `description/02_project_plan.md`, then assign the defined roles and manage their success loops: architecture and DevOps, then engineering with code tests in `work/`, then review, security, and QA. If any review, security, or QA agent reports FAIL, the task returns to the owner (usually the Engineer) and repeats until all checks report PASS.
+3. **Phase 3, cleanup.** Do not declare completion or clean up until the user reviews delivery and sends exactly `finish work`. On `finish work` the Orchestrator re-runs final verification, states what will be removed, and waits for explicit confirmation before deleting; if verification fails it deletes nothing (see `workflow.md`).
 
 Use separate worker agents when the runner supports delegation; every worker reads its own role file and the active stack file before acting. If delegation is unavailable, disclose that limitation and use explicit role passes without claiming independent agents. Do not silently replace the team workflow with an unstructured implementation pass.
 
