@@ -3,7 +3,7 @@
 Selected when `Active stack: go` is set at the top of `../workflow.md`. Every role reads this file before starting work. Commands run from the project root (`work/`), after dependencies are installed, through the project-local environment.
 
 ## Environment
-Go 1.21+; follow the go.mod directive. Keep caches in `work/`: `export GOPATH=$PWD/.cache/go GOMODCACHE=$PWD/.cache/go/mod GOBIN=$PWD/.cache/bin` (document in a script, ignore `.cache/`). Run `go mod download` and `go build ./...`.
+Go 1.21+; follow the go.mod directive. Keep caches and tools in `work/`: `export GOPATH=$PWD/.cache/go GOMODCACHE=$PWD/.cache/go/mod GOCACHE=$PWD/.cache/go/build GOBIN=$PWD/.cache/bin PATH=$PWD/.cache/bin:$PATH` (document in a script, ignore `.cache/`). Run `go mod download` and `go build ./...`. The module cache is read-only by design; if cleanup fails, run `chmod -R u+w .cache` first.
 
 ## Testing
 Standard testing in `*_test.go`: `go test ./...`; selection: `go test ./path -run TestName`; race detection where supported: `go test -race ./...`.

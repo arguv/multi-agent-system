@@ -21,7 +21,7 @@ A hub-and-spoke model inside a single chat. The Orchestrator collects requiremen
 ## Workflow (user-controlled state machine)
 1. **Clarification, no files written.** Open this repository in your runner and describe the task. The root `AGENTS.md` makes the chat the Orchestrator, which asks questions until requirements are clear. Then it waits for you to send exactly `start work`.
 2. **Execution, triggered by `start work`.** The Orchestrator writes `01_requirements.md` and `02_project_plan.md`, then Architect and DevOps design the system and prepare the environment, the Engineer writes code into `work/`, and the Test Engineer, Reviewer, Security Engineer, QA Automation, and Manual QA check it. Any FAIL goes back to the owner (usually the Engineer) and repeats until all checks PASS.
-3. **Cleanup, triggered by `finish work`.** Review the code and reports first. When you send exactly `finish work`, both `work/` and `description/` are emptied immediately, ready for the next project. Copy or commit anything you want to keep beforehand.
+3. **Cleanup, triggered by `finish work`.** Review the code and reports first. On `finish work` the Orchestrator re-runs final verification, states what will be removed, and waits for your explicit confirmation before deleting; if verification fails it deletes nothing. Copy or commit anything you want to keep beforehand.
 
 ## Folders
 - `AGENTS.md`: master rulebook (states, token rules, workflow loop).
@@ -41,7 +41,7 @@ The first line of `workflow.md` is:
 Active stack: go
 ```
 
-To switch the whole team to another language, change only that value to `php`, `python`, or `js-ts`. Every role file starts by reading `stacks/<Active stack>.md`, so no role file needs editing. To add another language, create `stacks/<name>.md` with the same sections as the existing stack files and set `Active stack: <name>`. Run `python3 scripts/validate.py` afterwards; it checks that the line points to an existing stack file.
+To switch the whole team to another language, change only that value to `php`, `python`, or `js-ts`. During clarification the Orchestrator selects and writes this value from your requirements — it never silently defaults to Go. Every role file starts by reading `stacks/<Active stack>.md`, so no role file needs editing. To add another language, create `stacks/<name>.md` with the same sections as the existing stack files and set `Active stack: <name>`. Run `python3 scripts/validate.py` afterwards; it checks that the line points to an existing stack file.
 
 ## Token efficiency
 - No echoing: agents write files and say only "Report saved to `description/05_engineer_report.md`."

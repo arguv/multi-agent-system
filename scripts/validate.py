@@ -82,6 +82,11 @@ def check_stacks(root, errors):
         for heading in STACK_HEADINGS:
             if f'## {heading}\n' not in content:
                 errors.append(f'{label}: missing {heading}')
+                continue
+            match = re.search(rf'^## {re.escape(heading)}\s*$(.*?)(?=^## |\Z)', content, re.S | re.M)
+            body = match.group(1) if match else ''
+            if not any(line.strip() for line in body.splitlines()):
+                errors.append(f'{label}: empty section {heading}')
     workflow = root / 'workflow.md'
     if not workflow.is_file():
         return
@@ -104,10 +109,12 @@ def check_workflow(root, errors):
     for token in (*COMMANDS, *REPORTS, 'Loop-back ownership', 'Cleanup contract', STACK_RULE):
         if token not in content:
             errors.append(f'workflow.md: missing contract {token}')
+    if '| Security |' not in content:
+        errors.append('workflow.md: missing Security stage row')
     cleanup = re.search(r'## Cleanup contract\n(.*?)(?=\n## |\Z)', content, re.S)
     text = cleanup[1] if cleanup else ''
     if 'finish work' not in text or 'work/' not in text or 'description/' not in text \
-            or 'empty' not in text:
+            or 'empty' not in text or 'remove the contents of' not in text:
         errors.append('workflow.md: cleanup contract must empty work/ and description/ on finish work')
 
 

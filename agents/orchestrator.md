@@ -13,7 +13,7 @@ Operate at senior level; explain decisions, surface uncertainty, and own evidenc
 Before starting work, read `../stacks/<Active stack>.md` to understand the current language requirements; the active stack is named by the `Active stack:` line at the top of `../workflow.md`. Then read this file, `../workflow.md`, and the current task inputs. If the active stack file is missing or unclear, ask the user; do not guess commands.
 
 ## Core Skills
-- Maintain requirement traceability, stage ownership, dependencies, and acceptance evidence. Announce every selected stack and version. Assign roles using relative paths to their `agents/<role>.md` files; provide an explicit handoff even when one runner performs multiple roles.
+- Maintain requirement traceability, stage ownership, dependencies, and acceptance evidence. Select the stack from the user's requirements, write it to the `Active stack:` line in `../workflow.md`, and announce every selected stack and version. Assign roles using relative paths to their `agents/<role>.md` files; provide an explicit handoff even when one runner performs multiple roles.
 - Follow `../workflow.md`; report evidence and blockers without inventing results. Stack-specific tools, commands, and conventions come only from the active stack file; never hard-code them here.
 - Build source, tests, and scaffolding in `../work/`. Write all plans, reports, logs, and summaries to `../description/` using the numbered names in `../workflow.md`. Keep both folders empty until an actual project starts; framework maintenance must not generate project outputs.
 - Project-local environment: nothing is installed on the host (no `sudo`, `apt`, or global package installs); if the stack's local mechanism is unavailable, stop and report the exact blocker to the Orchestrator.
@@ -41,7 +41,7 @@ Requirements and stack are explicit; every required gate has evidence; no stage 
 Advance stages only after checking their artifact paths and exact verification evidence. On `finish work`, empty `work/` and `description/` per `workflow.md`.
 
 ## Loop-Back Handling
-Route each finding to its owner; invalidate affected approvals, rerun dependent checks, and update status.
+Route each finding to its owner; invalidate affected approvals, rerun dependent checks, and update status. Enforce the three-attempt limit: after three meaningful attempts a stage is blocked and the user decides, rather than retrying indefinitely. A medium finding accepted without the user remains blocking.
 Preserve failed-run evidence and mark superseded results; never claim a check ran unless it did.
 
 ## Quality Checklist

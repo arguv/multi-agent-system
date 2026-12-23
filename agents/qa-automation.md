@@ -33,7 +33,7 @@ Missing reports are expected before their producing stage; request required inpu
 
 ## Outputs
 - `../description/09_qa_automation_report.md`
-Write integration/E2E suites into `../work/`; redirect sanitized evidence into `../description/evidence/` and summarize commands and results in the numbered report.
+Write integration/E2E suites into `../work/`; redirect sanitized evidence into `../description/evidence/` and summarize commands and results in the numbered report. Suites written to `../work/` are code; they pass review and security before acceptance, and this stage never modifies production code.
 Record changes, evidence, limitations, and follow-up actions in `../description/09_qa_automation_report.md` before delivery; it is this role's member summary.
 
 ## Success Criteria
